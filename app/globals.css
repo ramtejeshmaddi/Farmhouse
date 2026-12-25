@@ -303,8 +303,8 @@ textarea {
   z-index: 1;
   top: 50%;
   left: 50%;
-  width: 72%;
-  max-width: 860px;
+  width: 65%;
+  max-width: 780px;
   margin: 0;
   overflow: hidden;
   transform: translate(-50%, -50%);
@@ -314,40 +314,71 @@ textarea {
   box-shadow: 0 22px 48px rgb(16 46 39 / 18%);
 }
 
-.video-frame img {
-  object-fit: cover;
+.youtube-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
-.video-frame::after {
+.youtube-poster {
   position: absolute;
   inset: 0;
-  background: rgb(16 46 39 / 20%);
-  content: "";
-}
-
-.play-button {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  width: 84px;
-  height: 84px;
-  transform: translate(-50%, -50%);
-  border: 1px solid rgb(255 255 255 / 75%);
-  border-radius: 50%;
-  background: rgb(255 255 255 / 18%);
-  backdrop-filter: blur(8px);
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--forest);
+  color: white;
   cursor: pointer;
 }
 
-.play-button span {
-  display: block;
-  width: 0;
-  height: 0;
-  margin-left: 33px;
-  border-top: 11px solid transparent;
-  border-bottom: 11px solid transparent;
-  border-left: 16px solid white;
+.youtube-poster-image {
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.youtube-poster:hover .youtube-poster-image {
+  transform: scale(1.025);
+}
+
+.youtube-poster-shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(16 46 39 / 20%);
+}
+
+.youtube-poster-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgb(255 255 255 / 78%);
+  border-radius: 50%;
+  background: rgb(16 46 39 / 62%);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.youtube-poster:hover .youtube-poster-play {
+  transform: translate(-50%, -50%) scale(1.06);
+  background: rgb(16 46 39 / 88%);
+}
+
+.youtube-poster-play svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor;
+}
+
+.youtube-poster:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -4px;
 }
 
 /* Gallery */
@@ -621,6 +652,7 @@ textarea {
   max-width: 210px;
   justify-self: center;
   overflow: hidden;
+  border: 3px solid green;
   border-radius: 50%;
   background: var(--sage);
   aspect-ratio: 1;
@@ -886,17 +918,8 @@ footer > a:last-child {
   }
 
   .video-frame {
-    width: 62%;
-    aspect-ratio: 4 / 3;
-  }
-
-  .play-button {
-    width: 68px;
-    height: 68px;
-  }
-
-  .play-button span {
-    margin-left: 26px;
+    width: 85%;
+    aspect-ratio: 16 / 9;
   }
 
   .gallery {

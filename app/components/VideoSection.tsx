@@ -1,6 +1,11 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 
 export default function VideoSection() {
+  const [isStarted, setIsStarted] = useState(false);
+
   return (
     <section className="video-section" aria-label="Farmhouse experience">
       <div className="video-artwork">
@@ -45,15 +50,37 @@ export default function VideoSection() {
           />
         </svg>
         <div className="video-frame">
-          <Image
-            src="/Images/Peacocks.webp"
-            alt="Peacocks walking near the farmhouse"
-            fill
-            sizes="(max-width: 900px) 92vw, 900px"
-          />
-          <button className="play-button" type="button" aria-label="Play farmhouse film">
-            <span />
-          </button>
+          {isStarted ? (
+            <iframe
+              className="youtube-player"
+              src="https://www.youtube-nocookie.com/embed/B_gNoH9NYKY?autoplay=1&controls=1&playsinline=1&rel=0"
+              title="Farmhouse video"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          ) : (
+            <button
+              className="youtube-poster"
+              type="button"
+              aria-label="Play farmhouse video"
+              onClick={() => setIsStarted(true)}
+            >
+              <Image
+                className="youtube-poster-image"
+                src="/Images/Peacocks.webp"
+                alt=""
+                fill
+                sizes="(max-width: 640px) 85vw, 65vw"
+              />
+              <span className="youtube-poster-shade" />
+              <span className="youtube-poster-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </button>
+          )}
         </div>
       </div>
     </section>
